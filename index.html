@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ログイン画面 -->
+  <div id="login-screen" class="screen">
+    <div class="login-container">
+      <h1>Chat App</h1>
+      <p>表示名を入力してチャットを始めましょう</p>
+      <form id="login-form">
+        <input
+          type="text"
+          id="username-input"
+          placeholder="表示名を入力..."
+          maxlength="20"
+          required
+          autocomplete="off"
+        >
+        <button type="submit">チャットを始める</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- チャット画面 -->
+  <div id="chat-screen" class="screen hidden">
+    <header class="chat-header">
+      <h1>Chat App</h1>
+      <div class="header-right">
+        <span id="user-display-name"></span>
+        <button id="logout-btn" title="ログアウト">退出</button>
+      </div>
+    </header>
+
+    <main id="messages-container" class="messages-container">
+      <div id="messages" class="messages"></div>
+    </main>
+
+    <footer class="chat-footer">
+      <form id="message-form">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="メッセージを入力..."
+          maxlength="500"
+          required
+          autocomplete="off"
+        >
+        <button type="submit">送信</button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- Firebase SDK (CDN) -->
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
